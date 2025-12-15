@@ -22,7 +22,10 @@ export default function Home() {
         setApiKey(storedKey);
       }
     }
-  }, [setApiKey]);
+    if (process.env.NEXT_PUBLIC_API_KEY) {
+      setApiKey(process.env.NEXT_PUBLIC_API_KEY);
+    }
+  }, [setApiKey, process.env.NEXT_PUBLIC_API_KEY]);
 
   if (!apiKey) {
     return (
